@@ -73,7 +73,7 @@ Achados da auditoria do código (relatórios em `server/.cartographer/`) que ain
 - **Login sem limite de tentativas** ([[P2.1 - Autenticar|P2.1]]): resolvido em 13/11/2026. Depois de 5 falhas em 15 minutos para o mesmo login e IP, a API responde 429; a mensagem de erro do login continua genérica ([[P2.1 - Autenticar#RN 22|RN 22]]). O controle fica em memória (zera ao reiniciar o servidor), e o app usa `trust proxy` para ler o IP real atrás do Caddy.
 
 ### Agenda e Ordem de Serviço
-- **Grade de 15 minutos só no front** ([[P1.1 - Arrastar atividade#RN 7|RN 7]]): `ehHora` (`services/horario.js:29`) aceita qualquer minuto.
+- **Grade de 15 minutos só no front** ([[P1.1 - Arrastar atividade#RN 7|RN 7]]): resolvido em 24/11/2026. `ehHora` (`services/horario.js`) aceita só 00, 15, 30 e 45 e vale para o início; o fim usa `ehHoraFim`, sem grade, pois depende da duração do tipo. **Revisão:** a grade em todo início quebra o RF 6.5, o RF 6.10 e a edição de OS com dados antigos; ver [[Análise - Grade de 15 min no back]].
 - **`GET /api/agenda` sem limite de período** ([[API REST]]): `controllers/agenda.controller.js:7` aceita qualquer intervalo e carrega todas as atividades com joins.
 - **Corrida no carregamento da semana** ([[RF 1.1]]): resolvido em 13/11/2026. `Agenda.jsx` só aplica a resposta da última chamada e limpa o erro depois de um carregamento bem-sucedido.
 - **Corrida no formulário da OS** ([[RF 6.1]]): resolvido em 13/11/2026. A busca de cliente e endereço (`SeletorClienteEndereco`) já descartava respostas antigas; o effect das observações do endereço em `OsForm.jsx` passou a descartar também.

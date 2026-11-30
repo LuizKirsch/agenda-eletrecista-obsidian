@@ -1,0 +1,254 @@
+Execução em 2026-11-24T12:04:39.571Z
+Comando: npx cypress run --browser "/sessions/rcw-01wsqrzxtxikvdybscpra3cr/pw/browsers/chromium-1255/chrome-linux64/chrome"
+
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.3.0                                                                         │
+  │ Browser:        Custom Chrome for Testing 159 (headless)                                       │
+  │ Node Version:   v22.23.5 (/usr/bin/node)                                                       │
+  │ Specs:          5 found (01-autenticacao.cy.js, 02-clientes.cy.js, 03-tipos-atividade.cy.js, 0 │
+  │                 4-ordens-servico.cy.js, 05-usuarios-permissoes.cy.js)                          │
+  │ Searched:       cypress/e2e/**/*.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Remove output folder /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/relatorios
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  01-autenticacao.cy.js                                                           (1 of 5)
+
+
+  Autenticação
+    ✓ CT-01 [positivo] login válido abre a agenda e identifica o usuário logado
+    ✓ CT-02 [negativo] recusa credenciais inválidas sem revelar o motivo: senha errada para login existente
+    ✓ CT-02 [negativo] recusa credenciais inválidas sem revelar o motivo: login inexistente
+    ✓ CT-03 [negativo] rota protegida sem sessão redireciona para o login
+    ✓ CT-04 [positivo] sair encerra a sessão e bloqueia o acesso à API
+
+
+  5 passing (2s)
+
+[mochawesome] Report JSON saved to /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/relatorios/.jsons/mochawesome.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     01-autenticacao.cy.js                                                            │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/cypress/videos/01-autenticacao.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  02-clientes.cy.js                                                               (2 of 5)
+
+
+  Clientes
+    ✓ CT-05 [positivo] cadastra um cliente e abre a ficha com o telefone formatado
+    ✓ CT-06 [negativo] recusa telefone inválido: poucos dígitos (7)
+    ✓ CT-06 [negativo] recusa telefone inválido: DDD começando com zero
+    ✓ CT-06 [negativo] recusa telefone inválido: segundo dígito do DDD zero
+    ✓ CT-07 [negativo] recusa telefone já cadastrado em outro cliente
+    ✓ CT-08 [positivo] busca filtra a lista por nome e informa quando nada é encontrado
+    1) CT-20 [negativo] [BUG-01] termo com números não pode trazer clientes que não correspondem ao nome
+
+
+  6 passing (13s)
+  1 failing
+
+  1) Clientes
+       CT-20 [negativo] [BUG-01] termo com números não pode trazer clientes que não correspondem ao nome:
+
+      AssertionError: Timed out retrying after 8000ms: Too many elements found. Found '2', expected '1'.
+      + expected - actual
+
+      -2
+      +1
+      
+      at Context.eval (webpack://agenda-e2e/./cypress/e2e/02-clientes.cy.js:86:26)
+
+
+
+[mochawesome] Report JSON saved to /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/relatorios/.jsons/mochawesome_001.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        7                                                                                │
+  │ Passing:      6                                                                                │
+  │ Failing:      1                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     13 seconds                                                                       │
+  │ Spec Ran:     02-clientes.cy.js                                                                │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/cypress/screenshots/02-clientes.     (1280x633)
+     cy.js/Clientes -- CT-20 [negativo] [BUG-01] termo com números não pode trazer cl               
+     ientes que não correspondem ao nome (failed).png                                               
+
+
+  (Video)
+
+  -  Video output: /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/cypress/videos/02-clientes.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  03-tipos-atividade.cy.js                                                        (3 of 5)
+
+
+  Tipos de atividade
+    ✓ CT-09 [positivo] cria um tipo ativo, sem uso, com duração e valor formatados
+    ✓ CT-10 [negativo] recusa tipo com nome já existente
+    ✓ CT-11 [negativo] duração fora de 5 a 720 min é barrada no formulário, sem chamar a API
+    ✓ CT-12 [positivo] desativa e reativa um tipo (inativo deixa de ser oferecido, mas é preservado)
+
+
+  4 passing (3s)
+
+[mochawesome] Report JSON saved to /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/relatorios/.jsons/mochawesome_002.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        4                                                                                │
+  │ Passing:      4                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     03-tipos-atividade.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/cypress/videos/03-tipos-atividade.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  04-ordens-servico.cy.js                                                         (4 of 5)
+
+
+  Ordens de serviço e agenda
+    ✓ CT-13 [positivo] concluir a atividade pelo detalhe da OS atualiza a agenda e o banco
+    ✓ CT-14 [positivo] atividades sobrepostas do mesmo eletricista geram aviso de conflito (RN 11: avisa, não bloqueia)
+    ✓ CT-15 [positivo] atividades em sequência (fim = início seguinte) não são conflito: valor-limite
+    ✓ CT-16 [negativo] não exclui cliente que possui OS (RN 42) e mantém o cadastro
+    ✓ CT-17 [negativo] a API recusa OS cujo horário de fim não é posterior ao início
+
+
+  5 passing (2s)
+
+[mochawesome] Report JSON saved to /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/relatorios/.jsons/mochawesome_003.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        5                                                                                │
+  │ Passing:      5                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     04-ordens-servico.cy.js                                                          │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/cypress/videos/04-ordens-servico.cy.js.mp4
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  05-usuarios-permissoes.cy.js                                                    (5 of 5)
+
+
+  Usuários e permissões
+    ✓ CT-18 [positivo] secretária cadastra um eletricista e ele consegue entrar no sistema
+    ✓ CT-19 [negativo] perfil eletricista não gerencia usuários, nem pela tela nem pela API (403)
+
+
+  2 passing (2s)
+
+[mochawesome] Report JSON saved to /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/relatorios/.jsons/mochawesome_004.json
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        true                                                                             │
+  │ Duration:     1 second                                                                         │
+  │ Spec Ran:     05-usuarios-permissoes.cy.js                                                     │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Video)
+
+  -  Video output: /sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/cypress/videos/05-usuarios-permissoes.cy.js.mp4
+
+Start generate report process
+Read and merge jsons from "/sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/relatorios/.jsons"
+Copy media folder from "/sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/cypress/videos" to "/sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/relatorios/videos"
+Enhance report
+Create HTML report
+HTML report successfully created!
+/sessions/rcw-01wsqrzxtxikvdybscpra3cr/code/e2e/relatorios/index.html
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  01-autenticacao.cy.js                    00:02        5        5        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✖  02-clientes.cy.js                        00:13        7        6        1        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  03-tipos-atividade.cy.js                 00:02        4        4        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  04-ordens-servico.cy.js                  00:02        5        5        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  05-usuarios-permissoes.cy.js             00:01        2        2        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 5 failed (20%)                      00:22       23       22        1        -        -  
+
